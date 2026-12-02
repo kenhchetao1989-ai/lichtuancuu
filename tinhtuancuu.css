@@ -62,6 +62,22 @@ input[type="search"] {
   color: #314fd6;
   text-transform: uppercase;
 }
+.export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.export-button {
+  letter-spacing: 1px;
+  background: #fff000;
+  padding: 10px 20px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  color: #314fd6;
+  text-transform: uppercase;
+}
 input[type="text"] {
 }
 input[type="url"] {
@@ -1345,6 +1361,7 @@ p {
 
   #tinh,
   #inmayin,
+  #export-buttons,
   #menu-primary,
   #sidebar-primary,
   #site-title,

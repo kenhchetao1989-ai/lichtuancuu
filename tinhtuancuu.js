@@ -706,6 +706,7 @@ function hideElements() {
     ".breakcrumb",
     "#currentTime",
     "input",
+    "#export-buttons",
   ];
   elementsToHide.forEach((selector) => {
     var elements = document.querySelectorAll(selector);
@@ -731,6 +732,7 @@ function showElements() {
     ".breakcrumb",
     "#currentTime",
     "input",
+    "#export-buttons",
   ];
   elementsToHide.forEach((selector) => {
     var elements = document.querySelectorAll(selector);
@@ -774,6 +776,72 @@ function printFunction() {
     // printWindow.print();
     // printWindow.document.close();
   });
+}
+
+function downloadFile(content, fileName, mimeType) {
+  const file = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function escapeCsvCell(value) {
+  let text = String(value).trim();
+  if (/^[\t\r ]*[=+\-@]/.test(text)) {
+    text = "'" + text;
+  }
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function exportExcel() {
+  const rows = [
+    ["LỊCH TUẦN CỬU - TIỂU TƯỜNG - ĐẠI TƯỜNG"],
+    ["Tân Cố", document.getElementById("showName").textContent],
+    ["Ngày quy vị", document.getElementById("showDate").textContent],
+    [],
+    ...Array.from(document.querySelectorAll("#table tr"), (row) =>
+      Array.from(row.cells, (cell) => cell.textContent)
+    ),
+  ];
+  const csv = rows
+    .map((row) => row.map(escapeCsvCell).join(","))
+    .join("\r\n");
+  downloadFile("\uFEFF" + csv, "lich-tuan-cuu.csv", "text/csv;charset=utf-8");
+}
+
+function exportWord() {
+  const content = document.getElementById("in").cloneNode(true);
+  const exportButtons = content.querySelector("#export-buttons");
+  if (exportButtons) {
+    exportButtons.remove();
+  }
+
+  const documentHtml = `<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; }
+    h3, p { text-align: center; }
+    .p-red { color: red; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #000; padding: 6px; }
+    th { background: #f2f2f2; }
+    .p-center { text-align: center; }
+  </style>
+</head>
+<body>${content.innerHTML}</body>
+</html>`;
+  downloadFile(
+    "\uFEFF" + documentHtml,
+    "lich-tuan-cuu.doc",
+    "application/msword;charset=utf-8"
+  );
 }
 
 function checkEmpty(listCheck) {

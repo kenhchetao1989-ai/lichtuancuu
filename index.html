@@ -168,9 +168,18 @@
   </tbody>
                   </table>
                 </div>
-                <br><button onclick="printFunction()" id="inmayin">
-                  In kết quả
-                </button>
+                <br>
+                <div class="export-buttons" id="export-buttons">
+                  <button type="button" onclick="printFunction()" id="inmayin">
+                    In kết quả
+                  </button>
+                  <button type="button" class="export-button" onclick="exportExcel()">
+                    Xuất Excel
+                  </button>
+                  <button type="button" class="export-button" onclick="exportWord()">
+                    Xuất Word
+                  </button>
+                </div>
                 <input type="hidden" value="no" text="save" id="save" name="save">
               </div>
               <!--in-->
