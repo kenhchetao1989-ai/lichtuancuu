@@ -790,30 +790,6 @@ function downloadFile(content, fileName, mimeType) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function escapeCsvCell(value) {
-  let text = String(value).trim();
-  if (/^[\t\r ]*[=+\-@]/.test(text)) {
-    text = "'" + text;
-  }
-  return '"' + text.replace(/"/g, '""') + '"';
-}
-
-function exportExcel() {
-  const rows = [
-    ["LỊCH TUẦN CỬU - TIỂU TƯỜNG - ĐẠI TƯỜNG"],
-    ["Tân Cố", document.getElementById("showName").textContent],
-    ["Ngày quy vị", document.getElementById("showDate").textContent],
-    [],
-    ...Array.from(document.querySelectorAll("#table tr"), (row) =>
-      Array.from(row.cells, (cell) => cell.textContent)
-    ),
-  ];
-  const csv = rows
-    .map((row) => row.map(escapeCsvCell).join(","))
-    .join("\r\n");
-  downloadFile("\uFEFF" + csv, "lich-tuan-cuu.csv", "text/csv;charset=utf-8");
-}
-
 function exportWord() {
   const content = document.getElementById("in").cloneNode(true);
   const exportButtons = content.querySelector("#export-buttons");
